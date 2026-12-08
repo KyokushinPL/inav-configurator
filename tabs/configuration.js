@@ -314,12 +314,27 @@ configurationTab.initialize = function (callback, scrollPosition) {
         });
 
         // Wait for settings to load before triggering change event
-        settingsPromise.then(function() {
+        
+function updateDjiRcFieldsVisibility() {
+    const val = $('#headtracker-type').val();
+    const isDjiRc = (val === '3');
+    $('.dji-rc-channel-fields').each(function() {
+        if (isDjiRc) {
+            $(this).show();
+        } else {
+            $(this).hide();
+        }
+    });
+}
+
+settingsPromise.then(function() {
             $i2cSpeed.trigger('change');
             $('#vbat_meter_type, #current_meter_type').on('change', updateIna226SettingsVisibility);
             updateIna226SettingsVisibility();
             updateMztcSettingsVisibility();
             bindMztcPresetSelector();
+            updateDjiRcFieldsVisibility();
+            $('#headtracker-type').on('change', updateDjiRcFieldsVisibility);
         }).catch(function(error) {
             console.error('Settings load failed, dependent controls not initialized:', error);
         });
@@ -363,3 +378,38 @@ configurationTab.cleanup = function (callback) {
 };
 
 export default configurationTab;
+
+// Show DJI_RC channel fields when selected
+
+// DJI_RC fields visibility - polling until select is ready
+(function() {
+    function checkAndUpdate() {
+        var sel = document.getElementById('headtracker-type');
+        if (!sel || sel.options.length < 2) return false;
+        
+        var txt = sel.options[sel.selectedIndex].text.trim();
+        var fields = document.querySelectorAll('.dji-rc-channel-fields');
+        var shouldHide = (txt !== 'DJI_RC');
+        
+        for (var i = 0; i < fields.length; i++) {
+            fields[i].hidden = shouldHide;
+        }
+        return true;
+    }
+    
+    // Poll until select is populated
+    var attempts = 0;
+    var interval = setInterval(function() {
+        attempts++;
+        if (checkAndUpdate() || attempts > 50) {
+            clearInterval(interval);
+        }
+    }, 200);
+    
+    // On change
+    document.addEventListener('change', function(e) {
+        if (e.target && e.target.id === 'headtracker-type') {
+            checkAndUpdate();
+        }
+    });
+})();
