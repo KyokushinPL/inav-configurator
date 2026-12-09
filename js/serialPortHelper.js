@@ -169,7 +169,8 @@ const serialPortHelper = (function () {
             lockedBaud: true,
             baudTitle: 'portsDjiSbusBaudIgnored',
             isUnique: true,
-            hardwareUartOnly: true
+            hardwareUartOnly: true,
+            soleFunction: true
         },
         {
             name: 'MZTC_CAMERA',

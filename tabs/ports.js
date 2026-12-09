@@ -224,6 +224,15 @@ portsTab.initialize = function (callback) {
                     $element.trigger('change');
                 }
             });
+        } else if (rule) {
+            // The firmware drops DJI_SBUS from a port that has any other
+            // function, so another function enabled on its port clears it.
+            $cT.closest('tr').find('.function-select').each(function () {
+                const other = serialPortHelper.getRuleByName($(this).val());
+                if (other && other.soleFunction) {
+                    $(this).val('').trigger('change');
+                }
+            });
         }
 
     }
