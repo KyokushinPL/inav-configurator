@@ -41,10 +41,10 @@ function isDjiRcHeadtrackerSelected() {
     const $select = $('#headtracker-type');
     const values = $select.data('setting-info')?.table?.values;
     const index = Number($select.val());
-    if (Array.isArray(values) && Number.isInteger(index)) {
-        return values[index] === 'DJI_RC';
+    if (!Array.isArray(values) || !Number.isInteger(index)) {
+        return false;
     }
-    return $select.find('option:selected').text().trim() === 'DJI_RC';
+    return values[index] === 'DJI_RC';
 }
 
 function updateDjiRcFieldsVisibility() {
