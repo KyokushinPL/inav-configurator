@@ -119,7 +119,9 @@ portsTab.initialize = function (callback) {
 
                         // Firmware refuses DJI_SBUS above USART8 (identifier 7).
                         // Softserial is 30/31 and would be stored but never opened.
-                        if (functionRule.hardwareUartOnly && serialPort.identifier > 7) {
+                        // RP2350 UART3/UART4 (identifiers 2/3) are PIO UARTs without 8E2.
+                        if (functionRule.hardwareUartOnly && (serialPort.identifier > 7 ||
+                            (/RP2350/i.test(FC.CONFIG.target || '') && (serialPort.identifier === 2 || serialPort.identifier === 3)))) {
                             continue;
                         }
 

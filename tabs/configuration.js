@@ -77,7 +77,10 @@ function bindMztcPresetSelector() {
         if (Number.isNaN(value)) {
             return;
         }
-        applyMztcPreset(value);
+        // The reload restores the saved headtracker type without a change event.
+        applyMztcPreset(value, function (settingsPromise) {
+            settingsPromise.then(updateHeadtrackerFieldsVisibility, updateHeadtrackerFieldsVisibility);
+        });
     });
 }
 
