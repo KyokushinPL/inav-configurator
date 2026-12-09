@@ -224,6 +224,15 @@ portsTab.initialize = function (callback) {
                     $element.trigger('change');
                 }
             });
+
+            // The firmware opens DJI_SBUS on the first port only, so moving it clears the old port.
+            if (rule.singlePort) {
+                $cT.closest('tbody').find('.function-select').not($cT).each(function () {
+                    if ($(this).val() === functionName) {
+                        $(this).val('').trigger('change');
+                    }
+                });
+            }
         } else if (rule) {
             // The firmware drops DJI_SBUS from a port that has any other
             // function, so another function enabled on its port clears it.
