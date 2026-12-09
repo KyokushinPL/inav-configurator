@@ -37,6 +37,20 @@ function updateMztcSettingsVisibility() {
     $('.config-mztc').toggle(FC.isMztcPortAssigned());
 }
 
+function isDjiRcHeadtrackerSelected() {
+    const $select = $('#headtracker-type');
+    const values = $select.data('setting-info')?.table?.values;
+    const index = Number($select.val());
+    if (Array.isArray(values) && Number.isInteger(index)) {
+        return values[index] === 'DJI_RC';
+    }
+    return $select.find('option:selected').text().trim() === 'DJI_RC';
+}
+
+function updateDjiRcFieldsVisibility() {
+    $('.dji-rc-channel-fields').prop('hidden', !isDjiRcHeadtrackerSelected());
+}
+
 // Applying a preset is an action on the firmware, not a stored value. The
 // firmware writes the palette, brightness, contrast, enhancement, both denoise
 // levels, the shutter mode and the correction interval, then reports them back.
@@ -314,27 +328,15 @@ configurationTab.initialize = function (callback, scrollPosition) {
         });
 
         // Wait for settings to load before triggering change event
-        
-function updateDjiRcFieldsVisibility() {
-    const val = $('#headtracker-type').val();
-    const isDjiRc = (val === '3');
-    $('.dji-rc-channel-fields').each(function() {
-        if (isDjiRc) {
-            $(this).show();
-        } else {
-            $(this).hide();
-        }
-    });
-}
 
-settingsPromise.then(function() {
+        settingsPromise.then(function() {
             $i2cSpeed.trigger('change');
             $('#vbat_meter_type, #current_meter_type').on('change', updateIna226SettingsVisibility);
             updateIna226SettingsVisibility();
             updateMztcSettingsVisibility();
             bindMztcPresetSelector();
             updateDjiRcFieldsVisibility();
-            $('#headtracker-type').on('change', updateDjiRcFieldsVisibility);
+            $('#headtracker-type').off('change.djiRc').on('change.djiRc', updateDjiRcFieldsVisibility);
         }).catch(function(error) {
             console.error('Settings load failed, dependent controls not initialized:', error);
         });
@@ -374,42 +376,8 @@ settingsPromise.then(function() {
 };
 
 configurationTab.cleanup = function (callback) {
+    $('#headtracker-type').off('change.djiRc');
     if (callback) callback();
 };
 
 export default configurationTab;
-
-// Show DJI_RC channel fields when selected
-
-// DJI_RC fields visibility - polling until select is ready
-(function() {
-    function checkAndUpdate() {
-        var sel = document.getElementById('headtracker-type');
-        if (!sel || sel.options.length < 2) return false;
-        
-        var txt = sel.options[sel.selectedIndex].text.trim();
-        var fields = document.querySelectorAll('.dji-rc-channel-fields');
-        var shouldHide = (txt !== 'DJI_RC');
-        
-        for (var i = 0; i < fields.length; i++) {
-            fields[i].hidden = shouldHide;
-        }
-        return true;
-    }
-    
-    // Poll until select is populated
-    var attempts = 0;
-    var interval = setInterval(function() {
-        attempts++;
-        if (checkAndUpdate() || attempts > 50) {
-            clearInterval(interval);
-        }
-    }, 200);
-    
-    // On change
-    document.addEventListener('change', function(e) {
-        if (e.target && e.target.id === 'headtracker-type') {
-            checkAndUpdate();
-        }
-    });
-})();
