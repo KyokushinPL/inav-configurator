@@ -37,18 +37,20 @@ function updateMztcSettingsVisibility() {
     $('.config-mztc').toggle(FC.isMztcPortAssigned());
 }
 
-function isDjiRcHeadtrackerSelected() {
+function selectedHeadtrackerType() {
     const $select = $('#headtracker-type');
     const values = $select.data('setting-info')?.table?.values;
     const index = Number($select.val());
     if (!Array.isArray(values) || !Number.isInteger(index)) {
-        return false;
+        return null;
     }
-    return values[index] === 'DJI_RC';
+    return values[index];
 }
 
-function updateDjiRcFieldsVisibility() {
-    $('.dji-rc-channel-fields').prop('hidden', !isDjiRcHeadtrackerSelected());
+function updateHeadtrackerFieldsVisibility() {
+    const type = selectedHeadtrackerType();
+    $('.dji-rc-channel-fields').prop('hidden', type !== 'DJI_RC');
+    $('.dji-sbus-fields').prop('hidden', type !== 'DJI_SBUS');
 }
 
 // Applying a preset is an action on the firmware, not a stored value. The
@@ -335,8 +337,8 @@ configurationTab.initialize = function (callback, scrollPosition) {
             updateIna226SettingsVisibility();
             updateMztcSettingsVisibility();
             bindMztcPresetSelector();
-            updateDjiRcFieldsVisibility();
-            $('#headtracker-type').off('change.djiRc').on('change.djiRc', updateDjiRcFieldsVisibility);
+            updateHeadtrackerFieldsVisibility();
+            $('#headtracker-type').off('change.headtracker').on('change.headtracker', updateHeadtrackerFieldsVisibility);
         }).catch(function(error) {
             console.error('Settings load failed, dependent controls not initialized:', error);
         });
@@ -376,7 +378,7 @@ configurationTab.initialize = function (callback, scrollPosition) {
 };
 
 configurationTab.cleanup = function (callback) {
-    $('#headtracker-type').off('change.djiRc');
+    $('#headtracker-type').off('change.headtracker');
     if (callback) callback();
 };
 

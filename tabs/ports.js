@@ -117,6 +117,12 @@ portsTab.initialize = function (callback) {
                             continue;
                         }
 
+                        // Firmware refuses DJI_SBUS above USART8 (identifier 7).
+                        // Softserial is 30/31 and would be stored but never opened.
+                        if (functionRule.hardwareUartOnly && serialPort.identifier > 7) {
+                            continue;
+                        }
+
                         var select_e;
                         if (column !== 'telemetry' && column !== 'peripherals' && column !== 'sensors') {
                             var checkboxId = 'functionCheckbox-' + portIndex + '-' + columnIndex + '-' + i;
@@ -379,6 +385,8 @@ function applyBaudLock(baudSelect, column) {
             .text(i18n.getMessage('portsBaudAuto')));
         $baud.find('option.baudAutoOption').prop('selected', true);
         $baud.attr('title', i18n.getMessage('portsBaudFixedByProtocol'));
+    } else if (rule?.baudTitle) {
+        $baud.attr('title', i18n.getMessage(rule.baudTitle));
     } else {
         $baud.removeAttr('title');
     }
