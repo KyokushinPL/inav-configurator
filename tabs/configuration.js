@@ -58,12 +58,9 @@ function updateDjiRcFieldsVisibility() {
 // its own would only record the label.
 function applyMztcPreset(presetIndex, onDone) {
     MSP.send_message(MSPCodes.MSP2_SET_MZTC_PRESET, [presetIndex], false, function () {
-        // Re-read only the thermal camera card. The rest of the tab keeps
-        // unsaved edits, including gimbal and headtracker.
-        const reloaded = Settings.configureInputs('.config-mztc');
-        if (onDone) {
-            onDone(reloaded);
-        }
+        // Re-read every setting so the advanced fields show what the firmware
+        // actually applied instead of the values the user was looking at.
+        Settings.processHtml(onDone || function () {})();
     });
 }
 

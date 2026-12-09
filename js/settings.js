@@ -51,12 +51,9 @@ var Settings = (function () {
         return option;
     }
 
-    self.configureInputs = function(root) {
+    self.configureInputs = function() {
         var inputs = [];
-        // No root reloads the whole tab. A root limits the read to one card,
-        // so a thermal preset cannot replace unsaved edits elsewhere.
-        var $root = root ? $(root) : $(document);
-        $root.find('[data-setting!=""][data-setting]').each(function() {
+        $('[data-setting!=""][data-setting]').each(function() {
             inputs.push($(this));
         });
         return mapSeries(inputs, function (input, ii) {
