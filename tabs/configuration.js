@@ -49,8 +49,8 @@ function selectedHeadtrackerType() {
 
 function updateHeadtrackerFieldsVisibility() {
     const type = selectedHeadtrackerType();
-    $('.dji-channel-fields').prop('hidden', type !== 'DJI_RC' && type !== 'SBUS');
-    $('.dji-sbus-fields').prop('hidden', type !== 'SBUS');
+    $('.headtracker-channel-fields').prop('hidden', type !== 'DJI_RC' && type !== 'SBUS');
+    $('.headtracker-sbus-fields').prop('hidden', type !== 'SBUS');
 }
 
 // Applying a preset is an action on the firmware, not a stored value. The

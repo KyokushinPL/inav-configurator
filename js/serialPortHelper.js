@@ -155,7 +155,7 @@ const serialPortHelper = (function () {
             defaultBaud: 115200
         },
         {
-            /* DJI O4 / Goggles 3 SBUS on its own hardware UART.
+            /* SBUS head tracker on its own hardware UART.
              * Mask bit 30 = 1073741824 (FUNCTION_HEADTRACKER_SBUS). Bit 31 is
              * not usable: the firmware shifts it with a signed int.
              *
@@ -167,7 +167,7 @@ const serialPortHelper = (function () {
             groups: ['peripherals'],
             defaultBaud: 115200,
             lockedBaud: true,
-            baudTitle: 'portsDjiSbusBaudIgnored',
+            baudTitle: 'portsHeadtrackerSbusBaudIgnored',
             isUnique: true,
             hardwareUartOnly: true,
             soleFunction: true,
