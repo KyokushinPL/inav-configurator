@@ -1648,7 +1648,7 @@
         "message": "Set the same speed as the goggles (Settings > Control > Protocol). STANDARD: 100000 baud. FAST: 200000 baud. The baud rate in the Ports tab is not used for DJI_SBUS."
     },
     "configurationHeadtrackerDjiSbusInvertedHelp": {
-        "message": "Works like serialrx_inverted for an SBUS receiver. OFF: standard (inverted) SBUS from the air unit; F7 and H7 boards invert it internally, F4 and AT32 boards need a hardware inverter on that UART. ON: the signal is already non-inverted, for example through an external inverter."
+        "message": "Works like serialrx_inverted for an SBUS receiver. OFF: standard (inverted) SBUS from the air unit; F7, H7 and RP2350 (UART1/UART2) boards invert it internally, F4 and AT32 boards need a hardware inverter on that UART. ON: the signal is already non-inverted, for example through an external inverter."
     },
     "portsHelp": {
         "message": "<strong>Note:</strong> not all combinations are valid.  When the flight controller firmware detects this the serial port configuration will be reset."
