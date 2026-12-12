@@ -49,7 +49,7 @@ function selectedHeadtrackerType() {
 
 function updateHeadtrackerFieldsVisibility() {
     const type = selectedHeadtrackerType();
-    $('.dji-rc-channel-fields').prop('hidden', type !== 'DJI_RC');
+    $('.dji-channel-fields').prop('hidden', type !== 'DJI_RC' && type !== 'DJI_SBUS');
     $('.dji-sbus-fields').prop('hidden', type !== 'DJI_SBUS');
 }
 

@@ -1620,23 +1620,14 @@
     "configurationHeadtrackerRollRatio": {
         "message": "Head tracker roll movement ratio"
     },
-    "configurationHeadtrackerDjiRcPitchChannel": {
-        "message": "DJI RC pitch channel (0 = off)"
+    "configurationHeadtrackerDjiPitchChannel": {
+        "message": "DJI pitch channel (0 = off)"
     },
-    "configurationHeadtrackerDjiRcYawChannel": {
-        "message": "DJI RC yaw channel (0 = off)"
+    "configurationHeadtrackerDjiYawChannel": {
+        "message": "DJI yaw channel (0 = off)"
     },
-    "configurationHeadtrackerDjiRcRollChannel": {
-        "message": "DJI RC roll channel (0 = off)"
-    },
-    "configurationHeadtrackerDjiSbusPitchChannel": {
-        "message": "DJI SBUS pitch channel (1-16, 0 = off)"
-    },
-    "configurationHeadtrackerDjiSbusYawChannel": {
-        "message": "DJI SBUS yaw channel (1-16, 0 = off)"
-    },
-    "configurationHeadtrackerDjiSbusRollChannel": {
-        "message": "DJI SBUS roll channel (1-16, 0 = off)"
+    "configurationHeadtrackerDjiRollChannel": {
+        "message": "DJI roll channel (0 = off)"
     },
     "configurationHeadtrackerDjiSbusFast": {
         "message": "DJI SBUS fast baud"
@@ -1650,11 +1641,8 @@
     "configurationHeadtrackerTypeHelp": {
         "message": "DJI_RC: head tracking comes in on RC channels of the receiver link, as with the DJI FPV Remote Controller 3. DJI_SBUS: head tracking comes from the air unit as a separate SBUS stream on its own UART, for use with another radio such as ELRS. Select DJI_SBUS on that UART in the Ports tab."
     },
-    "configurationHeadtrackerDjiRcChannelHelp": {
-        "message": "RC channel that carries this head axis. Default 14 pitch, 15 yaw, 16 roll. 0, or a channel the receiver does not provide, keeps the axis at center."
-    },
-    "configurationHeadtrackerDjiSbusChannelHelp": {
-        "message": "Channel of the goggles SBUS stream that carries this head axis. Default 14 pitch, 15 yaw, 16 roll. 0 keeps the axis at center."
+    "configurationHeadtrackerDjiChannelHelp": {
+        "message": "Channel that carries this head axis, shared by DJI_RC and DJI_SBUS. With DJI_RC it is a receiver channel; with DJI_SBUS it is a channel of the goggles SBUS stream (1-16). Default 14 pitch, 15 yaw, 16 roll. 0, or a channel the selected source does not provide, keeps the axis at center."
     },
     "configurationHeadtrackerDjiSbusFastHelp": {
         "message": "ON: 200000 baud, as sent by DJI Goggles 3 / N3. OFF: 100000 baud, classic SBUS. The baud rate in the Ports tab is not used for DJI_SBUS."
