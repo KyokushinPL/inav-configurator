@@ -155,19 +155,19 @@ const serialPortHelper = (function () {
             defaultBaud: 115200
         },
         {
-            /* DJI O4 / Goggles 3 SBUS on its own hardware UART.
+            /* SBUS headtracker stream (e.g. DJI O4 air unit) on its own hardware UART.
              * Mask bit 30 = 1073741824 (FUNCTION_HEADTRACKER_SBUS). Bit 31 is
              * not usable: the firmware shifts it with a signed int.
              *
              * The driver opens the port itself at 200000 or 100000 from
-             * headtracker_dji_sbus_mode (FAST or STANDARD, with or without _INVERTED). Neither rate is in the MSP baud
+             * headtracker_sbus_mode (FAST or STANDARD, with or without _INVERTED). Neither rate is in the MSP baud
              * table, so this selector must stay on a real table entry.
              * 115200 is only the stored placeholder. */
-            name: 'DJI_SBUS',
+            name: 'HEADTRACKER_SBUS',
             groups: ['peripherals'],
             defaultBaud: 115200,
             lockedBaud: true,
-            baudTitle: 'portsDjiSbusBaudIgnored',
+            baudTitle: 'portsHeadtrackerSbusBaudIgnored',
             isUnique: true,
             hardwareUartOnly: true,
             soleFunction: true,
@@ -219,7 +219,7 @@ const serialPortHelper = (function () {
         'HEADTRACKER': 27,
         'MZTC_CAMERA': 28,
         'ESC_SRXL2': 29,
-        'DJI_SBUS': 30
+        'HEADTRACKER_SBUS': 30
     };
 
     privateScope.identifierToName = {
