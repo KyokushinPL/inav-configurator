@@ -1629,8 +1629,8 @@
     "configurationHeadtrackerDjiRollChannel": {
         "message": "DJI roll channel (0 = off)"
     },
-    "configurationHeadtrackerDjiSbusFast": {
-        "message": "DJI SBUS fast baud"
+    "configurationHeadtrackerDjiSbusBaud": {
+        "message": "DJI SBUS baud"
     },
     "configurationHeadtrackerDjiSbusInverted": {
         "message": "DJI SBUS inverted"
@@ -1644,11 +1644,11 @@
     "configurationHeadtrackerDjiChannelHelp": {
         "message": "Channel that carries this head axis, shared by DJI_RC and DJI_SBUS. With DJI_RC it is a receiver channel; with DJI_SBUS it is a channel of the goggles SBUS stream (1-16). Default 14 pitch, 15 yaw, 16 roll. 0, or a channel the selected source does not provide, keeps the axis at center."
     },
-    "configurationHeadtrackerDjiSbusFastHelp": {
-        "message": "ON: 200000 baud, as sent by DJI Goggles 3 / N3. OFF: 100000 baud, classic SBUS. The baud rate in the Ports tab is not used for DJI_SBUS."
+    "configurationHeadtrackerDjiSbusBaudHelp": {
+        "message": "Set the same speed as the goggles (Settings > Control > Protocol). STANDARD: 100000 baud. FAST: 200000 baud. The baud rate in the Ports tab is not used for DJI_SBUS."
     },
     "configurationHeadtrackerDjiSbusInvertedHelp": {
-        "message": "ON for the inverted SBUS signal of the air unit. F7 and H7 boards invert it internally. F4 and AT32 boards need a hardware inverter on that UART; without one, feed a non-inverted signal and set OFF."
+        "message": "Works like serialrx_inverted for an SBUS receiver. OFF: standard (inverted) SBUS from the air unit; F7 and H7 boards invert it internally, F4 and AT32 boards need a hardware inverter on that UART. ON: the signal is already non-inverted, for example through an external inverter."
     },
     "portsHelp": {
         "message": "<strong>Note:</strong> not all combinations are valid.  When the flight controller firmware detects this the serial port configuration will be reset."
@@ -1684,7 +1684,7 @@
         "message": "This protocol sets its own line rate and ignores this setting. SRXL2 opens at 115200, as the specification requires, then negotiates upwards during the handshake."
     },
     "portsDjiSbusBaudIgnored": {
-        "message": "Not the link speed. DJI SBUS opens at 200000 when Fast is ON, otherwise 100000. That switch is on the Configuration tab."
+        "message": "Not the link speed. DJI SBUS opens at the speed set in DJI SBUS baud on the Configuration tab: FAST = 200000, STANDARD = 100000."
     },
     "portsFunction_ESC_SRXL2": {
         "message": "Spektrum Smart ESC (SRXL2)"

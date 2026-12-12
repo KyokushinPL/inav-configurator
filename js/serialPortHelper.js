@@ -160,7 +160,7 @@ const serialPortHelper = (function () {
              * not usable: the firmware shifts it with a signed int.
              *
              * The driver opens the port itself at 200000 or 100000 from
-             * headtracker_dji_sbus_fast. Neither rate is in the MSP baud
+             * headtracker_dji_sbus_baud (FAST / STANDARD). Neither rate is in the MSP baud
              * table, so this selector must stay on a real table entry.
              * 115200 is only the stored placeholder. */
             name: 'DJI_SBUS',
