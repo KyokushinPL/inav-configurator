@@ -1621,28 +1621,28 @@
         "message": "Head tracker roll movement ratio"
     },
     "configurationHeadtrackerDjiPitchChannel": {
-        "message": "DJI pitch channel (0 = off)"
+        "message": "Head tracker pitch channel (0 = off)"
     },
     "configurationHeadtrackerDjiYawChannel": {
-        "message": "DJI yaw channel (0 = off)"
+        "message": "Head tracker yaw channel (0 = off)"
     },
     "configurationHeadtrackerDjiRollChannel": {
-        "message": "DJI roll channel (0 = off)"
+        "message": "Head tracker roll channel (0 = off)"
     },
     "configurationHeadtrackerDjiSbusMode": {
-        "message": "DJI SBUS mode"
+        "message": "Head tracker SBUS mode"
     },
     "configurationHeadtrackerHelp": {
-        "message": "DJI_RC and DJI_SBUS read the head tracking of DJI Goggles 3 / N3. The result feeds the Head Tracker Pan, Tilt and Roll inputs in the Mixer tab and the serial gimbal while GIMBAL HEADTRACKER is active. Assign HEADTRACKER RECENTER in the Modes tab. Full setup: \"DJI Headtracker\" in the INAV docs folder."
+        "message": "DJI_RC and SBUS read the head tracking of DJI Goggles 3 / N3. The result feeds the Head Tracker Pan, Tilt and Roll inputs in the Mixer tab and the serial gimbal while GIMBAL HEADTRACKER is active. Assign HEADTRACKER RECENTER in the Modes tab. Full setup: \"DJI Headtracker\" in the INAV docs folder."
     },
     "configurationHeadtrackerTypeHelp": {
-        "message": "DJI_RC: head tracking comes in on RC channels of the receiver link, as with the DJI FPV Remote Controller 3. DJI_SBUS: head tracking comes from the air unit as a separate SBUS stream on its own UART, for use with another radio such as ELRS. Select DJI_SBUS on that UART in the Ports tab."
+        "message": "DJI_RC: head tracking comes in on RC channels of the receiver link, as with the DJI FPV Remote Controller 3. SBUS: head tracking comes from the air unit as a separate SBUS stream on its own UART, for use with another radio such as ELRS. Select SBUS Headtracker on that UART in the Ports tab."
     },
     "configurationHeadtrackerDjiChannelHelp": {
-        "message": "Channel that carries this head axis, shared by DJI_RC and DJI_SBUS. With DJI_RC it is a receiver channel; with DJI_SBUS it is a channel of the goggles SBUS stream (1-16). Default 14 pitch, 15 yaw, 16 roll. 0, or a channel the selected source does not provide, keeps the axis at center."
+        "message": "Channel that carries this head axis, shared by DJI_RC and SBUS. With DJI_RC it is a receiver channel; with SBUS it is a channel of the goggles SBUS stream (1-16). Default 14 pitch, 15 yaw, 16 roll. 0, or a channel the selected source does not provide, keeps the axis at center."
     },
     "configurationHeadtrackerDjiSbusModeHelp": {
-        "message": "Set the same speed as the goggles (Settings > Control > Protocol): STANDARD = 100000 baud, FAST = 200000 baud. Use these for the standard (inverted) SBUS from the air unit; F7, H7 and RP2350 (UART1/UART2) boards invert it internally, F4 and AT32 boards need a hardware inverter on that UART. STANDARD_INVERTED and FAST_INVERTED work like serialrx_inverted: for a signal that is already non-inverted, for example through an external inverter. The baud rate in the Ports tab is not used for DJI_SBUS."
+        "message": "Set the same speed as the goggles (Settings > Control > Protocol): STANDARD = 100000 baud, FAST = 200000 baud. Use these for the standard (inverted) SBUS from the air unit; F7, H7 and RP2350 (UART1/UART2) boards invert it internally, F4 and AT32 boards need a hardware inverter on that UART. STANDARD_INVERTED and FAST_INVERTED work like serialrx_inverted: for a signal that is already non-inverted, for example through an external inverter. The baud rate in the Ports tab is not used for SBUS Headtracker."
     },
     "portsHelp": {
         "message": "<strong>Note:</strong> not all combinations are valid.  When the flight controller firmware detects this the serial port configuration will be reset."
@@ -1678,7 +1678,7 @@
         "message": "This protocol sets its own line rate and ignores this setting. SRXL2 opens at 115200, as the specification requires, then negotiates upwards during the handshake."
     },
     "portsDjiSbusBaudIgnored": {
-        "message": "Not the link speed. DJI SBUS opens at the speed set in DJI SBUS mode on the Configuration tab: FAST = 200000, STANDARD = 100000."
+        "message": "Not the link speed. SBUS Headtracker opens at the speed set in Head tracker SBUS mode on the Configuration tab: FAST = 200000, STANDARD = 100000."
     },
     "portsFunction_ESC_SRXL2": {
         "message": "Spektrum Smart ESC (SRXL2)"
@@ -1848,8 +1848,8 @@
     "portsFunction_HEADTRACKER": {
         "message": "Serial Headtracker"
     },
-    "portsFunction_DJI_SBUS": {
-        "message": "DJI_SBUS"
+    "portsFunction_HEADTRACKER_SBUS": {
+        "message": "SBUS Headtracker"
     },
     "portsFunction_MZTC_CAMERA": {
         "message": "MassZero Thermal Camera"
