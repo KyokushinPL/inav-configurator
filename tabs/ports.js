@@ -117,7 +117,7 @@ portsTab.initialize = function (callback) {
                             continue;
                         }
 
-                        // Firmware refuses DJI_SBUS above USART8 (identifier 7).
+                        // Firmware refuses HEADTRACKER_SBUS above USART8 (identifier 7).
                         // Softserial is 30/31 and would be stored but never opened.
                         // RP2350 UART3/UART4 (identifiers 2/3) are PIO UARTs without 8E2.
                         if (functionRule.hardwareUartOnly && (serialPort.identifier > 7 ||
@@ -225,7 +225,7 @@ portsTab.initialize = function (callback) {
                 }
             });
 
-            // The firmware opens DJI_SBUS on the first port only, so moving it clears the old port.
+            // The firmware opens HEADTRACKER_SBUS on the first port only, so moving it clears the old port.
             if (rule.singlePort) {
                 $cT.closest('tbody').find('.function-select').not($cT).each(function () {
                     if ($(this).val() === functionName) {
@@ -234,7 +234,7 @@ portsTab.initialize = function (callback) {
                 });
             }
         } else if (rule) {
-            // The firmware drops DJI_SBUS from a port that has any other
+            // The firmware drops HEADTRACKER_SBUS from a port that has any other
             // function, so another function enabled on its port clears it.
             $cT.closest('tr').find('.function-select').each(function () {
                 const other = serialPortHelper.getRuleByName($(this).val());
