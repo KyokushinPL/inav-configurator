@@ -1633,7 +1633,7 @@
         "message": "Head tracker SBUS mode"
     },
     "configurationHeadtrackerHelp": {
-        "message": "DJI_RC and SBUS read the head tracking of DJI Goggles 3 / N3. The result feeds the Head Tracker Pan, Tilt and Roll inputs in the Mixer tab and the serial gimbal while GIMBAL HEADTRACKER is active. Assign HEADTRACKER RECENTER in the Modes tab. Full setup: \"DJI Headtracker\" in the INAV docs folder."
+        "message": "DJI_RC and SBUS read the head tracking of DJI Goggles 3 / N3. The result feeds the Head Tracker Pan, Tilt and Roll inputs in the Mixer tab and the serial gimbal while GIMBAL HEADTRACKER is active. Assign HEADTRACKER RECENTER in the Modes tab. Full setup: \"Headtracker\" in the INAV docs folder."
     },
     "configurationHeadtrackerTypeHelp": {
         "message": "DJI_RC: head tracking comes in on RC channels of the receiver link, as with the DJI FPV Remote Controller 3. SBUS: head tracking comes from the air unit as a separate SBUS stream on its own UART, for use with another radio such as ELRS. Select SBUS Headtracker on that UART in the Ports tab."
