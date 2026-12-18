@@ -1,0 +1,108 @@
+name: Headtracker draft release
+
+# Builds every push to feature/dji-rc-headtracker and creates a DRAFT
+# pre-release with the Windows x64 and Linux x64 zips attached. It never publishes.
+#
+# This file lives only on the release-automation branch, never on the feature
+# branch, so it stays out of the upstream PR. A draft PR in this fork,
+# feature/dji-rc-headtracker -> release-automation, runs it: pull_request
+# workflows come from the PR's merge commit, which has this file, and every
+# push to feature updates that PR. The build checks out the exact feature commit.
+#
+# Notes: release-notes/<short sha>.md on release-automation if it exists,
+# otherwise the notes of the latest published release, with the commit and
+# the link to the matching firmware build updated and any "Changes since"
+# section dropped.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [release-automation]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: headtracker-release
+  cancel-in-progress: true
+
+env:
+  SHA: ${{ github.event.pull_request.head.sha }}
+
+jobs:
+  build:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feature/dji-rc-headtracker'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      version: ${{ steps.zip.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SHA }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: yarn install --frozen-lockfile
+      - name: Package Windows x64 and Linux x64
+        run: |
+          npx electron-forge package --platform win32 --arch x64
+          npx electron-forge package --platform linux --arch x64
+      - name: Zip
+        id: zip
+        run: |
+          V=$(node -p "require('./package.json').version")
+          echo "version=$V" >> $GITHUB_OUTPUT
+          mkdir files
+          cd out
+          zip -qr "../files/INAV-Configurator_Win64_$V-headtracker_${SHA::7}.zip" "INAV Configurator-win32-x64"
+          zip -qr "../files/INAV-Configurator_linux_x64_$V-headtracker_${SHA::7}.zip" "INAV Configurator-linux-x64"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: files
+          path: files/*.zip
+          compression-level: 0
+          retention-days: 1
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BASE_REF: ${{ github.event.pull_request.base.ref }}
+      OTHER_REPO: ${{ github.repository_owner }}/inav
+      VERSION: ${{ needs.build.outputs.version }}
+      TITLE: INAV Configurator ${{ needs.build.outputs.version }} headtracker test build
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: files
+          path: files
+      - name: Create draft release
+        run: |
+          S7=${SHA::7}
+          TAG=$VERSION-headtracker-$S7
+          if gh api "repos/$GH_REPO/releases/tags/$TAG" --silent 2>/dev/null; then
+            echo "::notice::$TAG is already published, nothing to do"; exit 0
+          fi
+          if gh api "repos/$GH_REPO/contents/release-notes/$S7.md?ref=$BASE_REF" -H "Accept: application/vnd.github.raw" > notes.md 2>/dev/null; then
+            echo "Notes from release-notes/$S7.md"
+          else
+            read -r OLD_TAG OLD_SHA <<< "$(gh api "repos/$GH_REPO/releases?per_page=100" --jq '[.[] | select(.draft | not)] | max_by(.published_at) | "\(.tag_name) \(.target_commitish)"')"
+            OLD7=${OLD_TAG##*-}
+            OTHER7=$(gh api "repos/$OTHER_REPO/commits/feature%2Fdji-rc-headtracker" --jq '.sha[0:7]')
+            echo "Notes copied from $OLD_TAG, firmware link to $OTHER7"
+            gh api "repos/$GH_REPO/releases/tags/$OLD_TAG" --jq .body > notes.md
+            sed -i -E -e "s/$OLD_SHA/$SHA/g" -e "s/$OLD7/$S7/g" \
+              -e "s#($OTHER_REPO/releases/tag/[^)[:space:]]*-)[0-9a-f]+#\1$OTHER7#g" notes.md
+            # A copied "Changes since ..." section belongs to the old build
+            awk '/^## /{skip=/^## Changes since/} !skip' notes.md > n && mv n notes.md
+          fi
+          # Replace the previous automatic draft. Published releases are never touched.
+          for id in $(gh api "repos/$GH_REPO/releases?per_page=100" --jq '.[] | select(.draft and .author.login == "github-actions[bot]") | .id'); do
+            gh api -X DELETE "repos/$GH_REPO/releases/$id"
+          done
+          gh release create "$TAG" files/* --draft --prerelease --target "$SHA" --title "$TITLE ($S7)" --notes-file notes.md
