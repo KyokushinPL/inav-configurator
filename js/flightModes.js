@@ -327,7 +327,7 @@ var FLIGHT_MODES = [
         permanentId: 73
     },
     {
-        boxId: 65,
+        boxId: 23,
         boxName: "HEADTRACKER RECENTER",
         permanentId: 74
     }
